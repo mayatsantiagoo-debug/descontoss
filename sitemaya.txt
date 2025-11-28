@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>verificação</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ffd6ec, #f5e3ff);
+        font-family: 'Poppins', sans-serif;
+      }
+
+      .box {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        text-align: center;
+        width: 300px;
+      }
+
+      input {
+        width: 80%;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+        margin-bottom: 15px;
+      }
+
+      button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        background: #ff7ac8;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #ff52b3;
+      }
+
+      #resultado {
+        margin-top: 15px;
+        font-size: 18px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="box">
+      <h2>digita o código</h2>
+      <input id="codigo" type="text" placeholder="código aqui">
+      <br>
+      <button onclick="verificar()">confirmar</button>
+      <p id="resultado"></p>
+    </div>
+
+    <script>
+      const codigosValidos = ["percyjacksonlindomaravilhoso", "OSdescontos", "COOKIES", "TEAMOMAYA", "NOPRECINHOHEHEHE"];
+
+      function verificar() {
+        const valor = document.getElementById("codigo").value.trim();
+        const resultado = document.getElementById("resultado");
+
+        if (codigosValidos.includes(valor)) {
+          resultado.textContent = "parabéns, desconto!";
+          resultado.style.color = "green";
+        } else {
+          resultado.textContent = "não não não";
+          resultado.style.color = "red";
+        }
+      }
+    </script>
+  </body>
+</html>
